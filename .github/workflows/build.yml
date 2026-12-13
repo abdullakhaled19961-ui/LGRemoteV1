@@ -25,6 +25,7 @@ jobs:
             if [ -d android_old/app/src/main/res ]; then cp -r android_old/app/src/main/res/. android/app/src/main/res/; fi
           fi
           flutter pub get
+          flutter pub upgrade --major-versions vibration
           flutter build apk --debug
       - uses: actions/upload-artifact@v6
         with:
