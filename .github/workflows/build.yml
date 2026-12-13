@@ -21,5 +21,5 @@ jobs:
           if [ -f gradlew ]; then bash gradlew assembleDebug; else gradle assembleDebug; fi
       - uses: actions/upload-artifact@v4
         with:
-          name: lg remote
+          name: my-apk
           path: src/**/build/outputs/apk/debug/*.apk
