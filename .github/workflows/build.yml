@@ -22,7 +22,7 @@ jobs:
           if [ -f android_old/app/src/main/AndroidManifest.xml ]; then
             cp android_old/app/src/main/AndroidManifest.xml android/app/src/main/
             sed -i -E 's/[[:space:]]package="[^"]*"//' android/app/src/main/AndroidManifest.xml
-            cp -r android_old/app/src/main/res/. android/app/src/main/res/
+            if [ -d android_old/app/src/main/res ]; then cp -r android_old/app/src/main/res/. android/app/src/main/res/; fi
           fi
           flutter pub get
           flutter build apk --debug
