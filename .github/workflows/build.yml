@@ -17,6 +17,8 @@ jobs:
           unzip -q "$(find . -name '*.zip' | head -n1)" -d src
           cd "$(dirname "$(find src -name pubspec.yaml | head -n1)")"
           if [ ! -d android ]; then flutter create . --platforms=android; fi
+          sed -i -E 's/^([[:space:]]+intl:).*/\1 ^0.20.3/' pubspec.yaml
+          flutter pub get
           flutter pub get
           flutter build apk --debug
       - uses: actions/upload-artifact@v6
