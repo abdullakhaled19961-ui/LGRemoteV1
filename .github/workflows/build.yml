@@ -16,9 +16,14 @@ jobs:
         run: |
           unzip -q "$(find . -name '*.zip' | head -n1)" -d src
           cd "$(dirname "$(find src -name pubspec.yaml | head -n1)")"
-          if [ ! -d android ]; then flutter create . --platforms=android; fi
           sed -i -E 's/^([[:space:]]+intl:).*/\1 ^0.20.3/' pubspec.yaml
-          flutter pub get
+          if [ -d android ]; then mv android android_old; fi
+          flutter create . --platforms=android --project-name lg_webos_control
+          if [ -f android_old/app/src/main/AndroidManifest.xml ]; then
+            cp android_old/app/src/main/AndroidManifest.xml android/app/src/main/
+            sed -i -E 's/[[:space:]]package="[^"]*"//' android/app/src/main/AndroidManifest.xml
+            cp -r android_old/app/src/main/res/. android/app/src/main/res/
+          fi
           flutter pub get
           flutter build apk --debug
       - uses: actions/upload-artifact@v6
